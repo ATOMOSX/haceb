@@ -1,0 +1,33 @@
+==================================================
+INICIO DEL BACKUP DE INFRAESTRUCTURA
+Fecha: lun 18 may 2026 04:28:07 UTC
+Directorio del proyecto: /home/haceb/proyecto-ti
+Destino temporal del backup: /home/haceb/proyecto-ti/backup/backup_haceb_2026-05-18_04-28-07
+==================================================
+
+[1/6] Verificando contenedor MySQL...
+Contenedor MySQL activo: mysql_server
+Realizando backup de base de datos MySQL...
+Backup de MySQL generado correctamente.
+
+[2/6] Respaldando archivos compartidos de Samba...
+ADVERTENCIA: No existe el directorio /docker-data/samba
+
+[3/6] Respaldando archivos del sitio web...
+Backup del sitio web realizado correctamente.
+
+[4/6] Respaldando archivo docker-compose.yml...
+docker-compose.yml respaldado correctamente.
+
+[5/6] Comprimiendo backup...
+Backup comprimido correctamente.
+Archivo generado: /home/haceb/proyecto-ti/backup/backup_haceb_2026-05-18_04-28-07.tar.gz
+
+[6/6] Verificando archivo final...
+-rw-rw-r-- 1 haceb haceb 3.6K May 18 04:28 /home/haceb/proyecto-ti/backup/backup_haceb_2026-05-18_04-28-07.tar.gz
+
+==================================================
+BACKUP FINALIZADO
+Fecha: lun 18 may 2026 04:28:08 UTC
+Log generado en: /home/haceb/proyecto-ti/logs/backup.log
+==================================================

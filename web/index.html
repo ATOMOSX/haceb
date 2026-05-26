@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Haceb Servicios</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#fff;
+    color:#222;
+}
+
+/* TOP BAR */
+
+.topbar{
+    background:#f5f5f5;
+    padding:10px 40px;
+    font-size:13px;
+    display:flex;
+    justify-content:flex-end;
+    gap:25px;
+    border-bottom:1px solid #e5e5e5;
+}
+
+.topbar a{
+    text-decoration:none;
+    color:#444;
+}
+
+/* HEADER */
+
+header{
+    background:white;
+    border-bottom:1px solid #e8e8e8;
+}
+
+.navbar{
+    max-width:1400px;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:20px 40px;
+}
+
+.logo{
+    font-size:38px;
+    font-weight:bold;
+    color:#e30613;
+    letter-spacing:-1px;
+}
+
+.search{
+    flex:1;
+    margin:0 50px;
+}
+
+.search input{
+    width:100%;
+    padding:14px 18px;
+    border-radius:30px;
+    border:1px solid #dcdcdc;
+    background:#fafafa;
+    outline:none;
+    font-size:15px;
+}
+
+.menu{
+    display:flex;
+    gap:30px;
+}
+
+.menu a{
+    text-decoration:none;
+    color:#222;
+    font-size:15px;
+    font-weight:600;
+}
+
+/* CATEGORIES */
+
+.categories{
+    display:flex;
+    justify-content:center;
+    gap:50px;
+    padding:18px 20px;
+    border-bottom:1px solid #ececec;
+    overflow:auto;
+}
+
+.categories a{
+    text-decoration:none;
+    color:#444;
+    white-space:nowrap;
+    font-size:15px;
+}
+
+/* HERO */
+
+.hero{
+    position:relative;
+    height:600px;
+    overflow:hidden;
+}
+
+.hero img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.hero-overlay{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:linear-gradient(to right, rgba(0,0,0,0.7), rgba(0,0,0,0.2));
+    display:flex;
+    align-items:center;
+}
+
+.hero-content{
+    max-width:1400px;
+    margin:auto;
+    padding:0 60px;
+    color:white;
+}
+
+.hero-content h1{
+    font-size:62px;
+    line-height:1.1;
+    max-width:650px;
+    margin-bottom:20px;
+}
+
+.hero-content p{
+    font-size:20px;
+    max-width:550px;
+    margin-bottom:35px;
+}
+
+.hero-content a{
+    display:inline-block;
+    background:#e30613;
+    color:white;
+    text-decoration:none;
+    padding:16px 34px;
+    border-radius:5px;
+    font-weight:bold;
+}
+
+/* PRODUCTS */
+
+.section{
+    max-width:1400px;
+    margin:auto;
+    padding:70px 40px;
+}
+
+.section-title{
+    font-size:34px;
+    margin-bottom:40px;
+}
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:white;
+    border:1px solid #ececec;
+    border-radius:10px;
+    overflow:hidden;
+    transition:0.3s;
+}
+
+.card:hover{
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+    transform:translateY(-3px);
+}
+
+.card img{
+    width:100%;
+    height:260px;
+    object-fit:cover;
+    background:#fafafa;
+}
+
+.card-content{
+    padding:24px;
+}
+
+.card-content h3{
+    font-size:22px;
+    margin-bottom:12px;
+}
+
+.card-content p{
+    color:#666;
+    line-height:1.5;
+    margin-bottom:18px;
+}
+
+.price{
+    color:#e30613;
+    font-size:28px;
+    font-weight:bold;
+}
+
+/* INFO STRIP */
+
+.info-strip{
+    background:#f8f8f8;
+    padding:60px 20px;
+}
+
+.info-grid{
+    max-width:1400px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:40px;
+    text-align:center;
+}
+
+.info-box h3{
+    margin-top:18px;
+    margin-bottom:12px;
+    font-size:22px;
+}
+
+.info-box p{
+    color:#666;
+    line-height:1.5;
+}
+
+/* FOOTER */
+
+footer{
+    background:#111;
+    color:white;
+    padding:70px 40px;
+}
+
+.footer-grid{
+    max-width:1400px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:40px;
+}
+
+.footer-grid h4{
+    margin-bottom:18px;
+    font-size:18px;
+}
+
+.footer-grid a{
+    display:block;
+    color:#cfcfcf;
+    text-decoration:none;
+    margin-bottom:12px;
+    font-size:14px;
+}
+
+.footer-bottom{
+    border-top:1px solid #333;
+    margin-top:50px;
+    padding-top:30px;
+    text-align:center;
+    color:#999;
+    font-size:14px;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+    .navbar{
+        flex-direction:column;
+        gap:25px;
+    }
+
+    .search{
+        width:100%;
+        margin:0;
+    }
+
+    .hero-content h1{
+        font-size:42px;
+    }
+
+    .hero{
+        height:500px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+    <a href="#">PQRS</a>
+    <a href="#">Soporte</a>
+    <a href="#">Tiendas</a>
+    <a href="#">Mi cuenta</a>
+</div>
+
+<header>
+
+    <div class="navbar">
+
+        <div class="logo">
+            Haceb
+        </div>
+
+        <div class="search">
+            <input type="text" placeholder="Buscar productos">
+        </div>
+
+        <div class="menu">
+            <a href="#">Servicios</a>
+            <a href="#">Promociones</a>
+            <a href="#">Créditos</a>
+        </div>
+
+    </div>
+
+    <div class="categories">
+        <a href="#">Neveras</a>
+        <a href="#">Lavadoras</a>
+        <a href="#">Cocinas</a>
+        <a href="#">Hornos</a>
+        <a href="#">Campanas</a>
+        <a href="#">Calentadores</a>
+        <a href="#">Pequeños electrodomésticos</a>
+    </div>
+
+</header>
+
+<section class="hero">
+
+    <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=1600&auto=format&fit=crop">
+
+    <div class="hero-overlay">
+
+        <div class="hero-content">
+
+            <h1>
+                Tecnología y diseño para transformar tu hogar
+            </h1>
+
+            <p>
+                Descubre soluciones modernas con el respaldo
+                y la confianza que necesitas.
+            </p>
+
+            <a href="#">
+                Ver productos
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section">
+
+    <h2 class="section-title">
+        Productos destacados
+    </h2>
+
+    <div class="products">
+
+        <div class="card">
+
+            <img src="https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?q=80&w=1200&auto=format&fit=crop">
+
+            <div class="card-content">
+
+                <h3>Nevera No Frost</h3>
+
+                <p>
+                    Eficiencia energética y diseño moderno
+                    para cualquier espacio.
+                </p>
+
+                <div class="price">$2.499.900</div>
+
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <img src="https://images.unsplash.com/photo-1586208958839-06c17cacdf08?q=80&w=1200&auto=format&fit=crop">
+
+            <div class="card-content">
+
+                <h3>Lavadora Digital</h3>
+
+                <p>
+                    Potencia y cuidado inteligente para
+                    cada lavado.
+                </p>
+
+                <div class="price">$1.899.900</div>
+
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?q=80&w=1200&auto=format&fit=crop">
+
+            <div class="card-content">
+
+                <h3>Cocina Integral</h3>
+
+                <p>
+                    Estilo y rendimiento para preparar
+                    lo que más te gusta.
+                </p>
+
+                <div class="price">$3.199.900</div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="info-strip">
+
+    <div class="info-grid">
+
+        <div class="info-box">
+            <h3>Envíos nacionales</h3>
+            <p>
+                Cobertura y entregas rápidas
+                en todo el país.
+            </p>
+        </div>
+
+        <div class="info-box">
+            <h3>Soporte especializado</h3>
+            <p>
+                Atención técnica y acompañamiento
+                permanente.
+            </p>
+        </div>
+
+        <div class="info-box">
+            <h3>Pagos seguros</h3>
+            <p>
+                Diferentes medios de pago
+                disponibles.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+
+    <div class="footer-grid">
+
+        <div>
+            <h4>Productos</h4>
+            <a href="#">Neveras</a>
+            <a href="#">Lavadoras</a>
+            <a href="#">Cocinas</a>
+        </div>
+
+        <div>
+            <h4>Servicios</h4>
+            <a href="#">Instalación</a>
+            <a href="#">Mantenimiento</a>
+            <a href="#">Garantías</a>
+        </div>
+
+        <div>
+            <h4>Ayuda</h4>
+            <a href="#">Contáctanos</a>
+            <a href="#">PQRS</a>
+            <a href="#">Políticas</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 Haceb Servicios
+    </div>
+
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,273 @@
+==================================================
+REPORTE DE MONITOREO DE INFRAESTRUCTURA TI
+Fecha: lun 18 may 2026 04:53:38 UTC
+Servidor: haceb
+Directorio del proyecto: /home/haceb/proyecto-ti
+==================================================
+
+[1/9] Estado general de Docker
+--------------------------------------------------
+Docker está activo.
+
+[2/9] Contenedores Docker
+--------------------------------------------------
+CONTAINER ID   IMAGE                        COMMAND                  CREATED      STATUS                       PORTS                                                                                           NAMES
+ef2d3ff76916   nginx:latest                 "/docker-entrypoint.…"   3 days ago   Up About an hour             0.0.0.0:80->80/tcp, [::]:80->80/tcp                                                             nginx_server
+78cfe87af43e   cturra/ntp                   "/bin/sh /opt/startu…"   3 days ago   Up About an hour (healthy)   0.0.0.0:123->123/udp, [::]:123->123/udp                                                         ntp_server
+3cdf0ee161fd   linuxserver/openssh-server   "/init"                  3 days ago   Up About an hour             0.0.0.0:2222->2222/tcp, [::]:2222->2222/tcp                                                     ssh_server
+1bdfb25d7601   mysql:8                      "docker-entrypoint.s…"   3 days ago   Up About an hour             0.0.0.0:3306->3306/tcp, [::]:3306->3306/tcp, 33060/tcp                                          mysql_server
+f185e031de7a   dperson/samba                "/sbin/tini -- /usr/…"   3 days ago   Up About an hour (healthy)   0.0.0.0:139->139/tcp, [::]:139->139/tcp, 137-138/udp, 0.0.0.0:445->445/tcp, [::]:445->445/tcp   samba_server
+
+[3/9] Validación individual de servicios
+--------------------------------------------------
+OK: nginx_server está en ejecución.
+OK: mysql_server está en ejecución.
+OK: ssh_server está en ejecución.
+OK: ntp_server está en ejecución.
+OK: samba_server está en ejecución.
+
+[4/9] Uso de CPU y procesos principales
+--------------------------------------------------
+top - 04:53:48 up  1:13,  2 users,  load average: 0,54, 0,27, 0,15
+Tasks: 193 total,   1 running, 192 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  0,0 us,  0,0 sy,  0,0 ni, 98,0 id,  0,0 wa,  0,0 hi,  2,0 si,  0,0 st 
+MiB Mem :   3449,2 total,   1711,0 free,    994,9 used,    962,2 buff/cache     
+MiB Swap:   3769,0 total,   3769,0 free,      0,0 used.   2454,3 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+      1 root      20   0   25960  16704  11652 S   0,0   0,5   0:06.38 systemd
+      2 root      20   0       0      0      0 S   0,0   0,0   0:00.10 kthreadd
+      3 root      20   0       0      0      0 S   0,0   0,0   0:00.00 pool_wo+
+      4 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker+
+      5 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker+
+      6 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker+
+      7 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker+
+      8 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker+
+
+[5/9] Uso de memoria RAM
+--------------------------------------------------
+               total        used        free      shared  buff/cache   available
+Mem:           3,4Gi       995Mi       1,7Gi       1,6Mi       962Mi       2,4Gi
+Swap:          3,7Gi          0B       3,7Gi
+
+[6/9] Uso de almacenamiento
+--------------------------------------------------
+Filesystem                         Size  Used Avail Use% Mounted on
+tmpfs                              690M  1,6M  689M   1% /run
+/dev/mapper/ubuntu--vg-ubuntu--lv   35G  9,1G   24G  28% /
+tmpfs                              1,7G     0  1,7G   0% /dev/shm
+none                               1,0M     0  1,0M   0% /run/credentials/systemd-journald.service
+tmpfs                              1,7G     0  1,7G   0% /tmp
+none                               1,0M     0  1,0M   0% /run/credentials/systemd-resolved.service
+/dev/sda2                          2,0G   98M  1,7G   6% /boot
+/dev/mapper/vgdocker-lvdata         25G  227M   23G   1% /docker-data
+none                               1,0M     0  1,0M   0% /run/credentials/systemd-networkd.service
+none                               1,0M     0  1,0M   0% /run/credentials/getty@tty1.service
+tmpfs                              345M  8,0K  345M   1% /run/user/1000
+
+[7/9] Estado de RAID y LVM
+--------------------------------------------------
+Estado RAID desde /proc/mdstat:
+Personalities : [raid1] 
+md0 : active raid1 sdb[0] sdc[1]
+      26196992 blocks super 1.2 [2/2] [UU]
+      bitmap: 1/1 pages [4KB], 65536KB chunk
+
+unused devices: <none>
+
+Physical Volumes:
+  PV         VG        Fmt  Attr PSize  PFree  
+  /dev/md0   vgdocker  lvm2 a--  24,98g      0 
+  /dev/sda3  ubuntu-vg lvm2 a--  70,43g <35,22g
+
+Volume Groups:
+  VG        #PV #LV #SN Attr   VSize  VFree  
+  ubuntu-vg   1   1   0 wz--n- 70,43g <35,22g
+  vgdocker    1   1   0 wz--n- 24,98g      0 
+
+Logical Volumes:
+  LV        VG        Attr       LSize  Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert
+  ubuntu-lv ubuntu-vg -wi-ao---- 35,21g                                                    
+  lvdata    vgdocker  -wi-ao---- 24,98g                                                    
+
+[8/9] Puertos activos
+--------------------------------------------------
+Netid State  Recv-Q Send-Q       Local Address:Port  Peer Address:PortProcess                                                 
+udp   UNCONN 0      0               127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=904,fd=18))              
+udp   UNCONN 0      0            127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=904,fd=16))              
+udp   UNCONN 0      0      192.168.1.87%enp0s3:68         0.0.0.0:*    users:(("systemd-network",pid=1453,fd=35))             
+udp   UNCONN 0      0      192.168.1.86%enp0s8:68         0.0.0.0:*    users:(("systemd-network",pid=1453,fd=34))             
+udp   UNCONN 0      0                  0.0.0.0:123        0.0.0.0:*    users:(("docker-proxy",pid=2451,fd=7))                 
+udp   UNCONN 0      0                127.0.0.1:323        0.0.0.0:*    users:(("chronyd",pid=1565,fd=4))                      
+udp   UNCONN 0      0                     [::]:123           [::]:*    users:(("docker-proxy",pid=2467,fd=7))                 
+udp   UNCONN 0      0                    [::1]:323           [::]:*    users:(("chronyd",pid=1565,fd=5))                      
+tcp   LISTEN 0      4096             127.0.0.1:39931      0.0.0.0:*    users:(("containerd",pid=1620,fd=13))                  
+tcp   LISTEN 0      4096            127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=904,fd=19))              
+tcp   LISTEN 0      4096               0.0.0.0:3306       0.0.0.0:*    users:(("docker-proxy",pid=2570,fd=7))                 
+tcp   LISTEN 0      4096         127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=904,fd=17))              
+tcp   LISTEN 0      4096               0.0.0.0:139        0.0.0.0:*    users:(("docker-proxy",pid=2501,fd=7))                 
+tcp   LISTEN 0      4096               0.0.0.0:2222       0.0.0.0:*    users:(("docker-proxy",pid=2480,fd=7))                 
+tcp   LISTEN 0      4096               0.0.0.0:80         0.0.0.0:*    users:(("docker-proxy",pid=2547,fd=7))                 
+tcp   LISTEN 0      4096               0.0.0.0:22         0.0.0.0:*    users:(("sshd",pid=4849,fd=3),("systemd",pid=1,fd=139))
+tcp   LISTEN 0      4096               0.0.0.0:445        0.0.0.0:*    users:(("docker-proxy",pid=2529,fd=7))                 
+tcp   LISTEN 0      4096                  [::]:3306          [::]:*    users:(("docker-proxy",pid=2584,fd=7))                 
+tcp   LISTEN 0      4096                  [::]:139           [::]:*    users:(("docker-proxy",pid=2517,fd=7))                 
+tcp   LISTEN 0      4096                  [::]:2222          [::]:*    users:(("docker-proxy",pid=2486,fd=7))                 
+tcp   LISTEN 0      4096                  [::]:80            [::]:*    users:(("docker-proxy",pid=2557,fd=7))                 
+tcp   LISTEN 0      4096                  [::]:22            [::]:*    users:(("sshd",pid=4849,fd=4),("systemd",pid=1,fd=140))
+tcp   LISTEN 0      4096                  [::]:445           [::]:*    users:(("docker-proxy",pid=2537,fd=7))                 
+
+[9/9] Logs recientes del sistema y contenedores
+--------------------------------------------------
+Últimos 30 eventos del sistema:
+may 18 04:53:46 haceb sudo[9262]: pam_unix(sudo:session): session opened for user root(uid=0) by haceb(uid=1000)
+may 18 04:53:46 haceb sudo[9262]: haceb : TTY=/dev/tty1 ; PWD=/home/haceb/proyecto-ti/scripts ; USER=root ; COMMAND=/usr/bin/docker ps -a
+may 18 04:53:47 haceb sudo[9262]: pam_unix(sudo:session): session closed for user root
+may 18 04:53:47 haceb sudo[9323]: pam_unix(sudo:session): session opened for user root(uid=0) by haceb(uid=1000)
+may 18 04:53:47 haceb sudo[9323]: haceb : TTY=/dev/tty1 ; PWD=/home/haceb/proyecto-ti/scripts ; USER=root ; COMMAND=/usr/bin/docker ps --format {{.Names}}
+may 18 04:53:47 haceb sudo[9323]: pam_unix(sudo:session): session closed for user root
+may 18 04:53:47 haceb sudo[9337]: pam_unix(sudo:session): session opened for user root(uid=0) by haceb(uid=1000)
+may 18 04:53:47 haceb sudo[9337]: haceb : TTY=/dev/tty1 ; PWD=/home/haceb/proyecto-ti/scripts ; USER=root ; COMMAND=/usr/bin/docker ps --format {{.Names}}
+may 18 04:53:47 haceb sudo[9337]: pam_unix(sudo:session): session closed for user root
+may 18 04:53:47 haceb sudo[9352]: pam_unix(sudo:session): session opened for user root(uid=0) by haceb(uid=1000)
+may 18 04:53:47 haceb sudo[9352]: haceb : TTY=/dev/tty1 ; PWD=/home/haceb/proyecto-ti/scripts ; USER=root ; COMMAND=/usr/bin/docker ps --format {{.Names}}
+may 18 04:53:47 haceb sudo[9352]: pam_unix(sudo:session): session closed for user root
+may 18 04:53:48 haceb sudo[9366]: pam_unix(sudo:session): session opened for user root(uid=0) by haceb(uid=1000)
+may 18 04:53:48 haceb sudo[9366]: haceb : TTY=/dev/tty1 ; PWD=/home/haceb/proyecto-ti/scripts ; USER=root ; COMMAND=/usr/bin/docker ps --format {{.Names}}
+may 18 04:53:48 haceb sudo[9366]: pam_unix(sudo:session): session closed for user root
+may 18 04:53:48 haceb sudo[9381]: pam_unix(sudo:session): session opened for user root(uid=0) by haceb(uid=1000)
+may 18 04:53:48 haceb sudo[9381]: haceb : TTY=/dev/tty1 ; PWD=/home/haceb/proyecto-ti/scripts ; USER=root ; COMMAND=/usr/bin/docker ps --format {{.Names}}
+may 18 04:53:48 haceb sudo[9381]: pam_unix(sudo:session): session closed for user root
+may 18 04:53:49 haceb sudo[9435]: pam_unix(sudo:session): session opened for user root(uid=0) by haceb(uid=1000)
+may 18 04:53:49 haceb sudo[9435]: haceb : TTY=/dev/tty1 ; PWD=/home/haceb/proyecto-ti/scripts ; USER=root ; COMMAND=/usr/sbin/pvs
+may 18 04:53:49 haceb sudo[9435]: pam_unix(sudo:session): session closed for user root
+may 18 04:53:49 haceb sudo[9444]: pam_unix(sudo:session): session opened for user root(uid=0) by haceb(uid=1000)
+may 18 04:53:49 haceb sudo[9444]: haceb : TTY=/dev/tty1 ; PWD=/home/haceb/proyecto-ti/scripts ; USER=root ; COMMAND=/usr/sbin/vgs
+may 18 04:53:49 haceb sudo[9444]: pam_unix(sudo:session): session closed for user root
+may 18 04:53:49 haceb sudo[9453]: pam_unix(sudo:session): session opened for user root(uid=0) by haceb(uid=1000)
+may 18 04:53:49 haceb sudo[9453]: haceb : TTY=/dev/tty1 ; PWD=/home/haceb/proyecto-ti/scripts ; USER=root ; COMMAND=/usr/sbin/lvs
+may 18 04:53:49 haceb sudo[9453]: pam_unix(sudo:session): session closed for user root
+may 18 04:53:49 haceb sudo[9464]: pam_unix(sudo:session): session opened for user root(uid=0) by haceb(uid=1000)
+may 18 04:53:49 haceb sudo[9464]: haceb : TTY=/dev/tty1 ; PWD=/home/haceb/proyecto-ti/scripts ; USER=root ; COMMAND=/usr/bin/ss -tulnp
+may 18 04:53:49 haceb sudo[9464]: pam_unix(sudo:session): session closed for user root
+
+Logs recientes del contenedor: nginx_server
+--------------------------------------------------
+/docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+/docker-entrypoint.sh: Configuration complete; ready for start up
+/docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+/docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+10-listen-on-ipv6-by-default.sh: info: IPv6 listen already enabled
+/docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+/docker-entrypoint.sh: Configuration complete; ready for start up
+/docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+/docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+10-listen-on-ipv6-by-default.sh: info: IPv6 listen already enabled
+/docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+/docker-entrypoint.sh: Configuration complete; ready for start up
+
+Logs recientes del contenedor: mysql_server
+--------------------------------------------------
+2026-05-18T03:09:55.503341Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.
+2026-05-18T03:09:55.503904Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.
+2026-05-18T03:09:55.518115Z 0 [Warning] [MY-011810] [Server] Insecure configuration for --pid-file: Location '/var/run/mysqld' in the path is accessible to all OS users. Consider choosing a different directory.
+2026-05-18T03:09:55.640187Z 0 [System] [MY-011323] [Server] X Plugin ready for connections. Bind-address: '::' port: 33060, socket: /var/run/mysqld/mysqlx.sock
+2026-05-18T03:09:55.641023Z 0 [System] [MY-010931] [Server] /usr/sbin/mysqld: ready for connections. Version: '8.4.9'  socket: '/var/run/mysqld/mysqld.sock'  port: 3306  MySQL Community Server - GPL.
+2026-05-18 03:40:24+00:00 [Note] [Entrypoint]: Entrypoint script for MySQL Server 8.4.9-1.el9 started.
+2026-05-18 03:40:26+00:00 [Note] [Entrypoint]: Switching to dedicated user 'mysql'
+2026-05-18 03:40:26+00:00 [Note] [Entrypoint]: Entrypoint script for MySQL Server 8.4.9-1.el9 started.
+'/var/lib/mysql/mysql.sock' -> '/var/run/mysqld/mysqld.sock'
+2026-05-18T03:40:27.116207Z 0 [System] [MY-015015] [Server] MySQL Server - start.
+2026-05-18T03:40:28.974659Z 0 [System] [MY-010116] [Server] /usr/sbin/mysqld (mysqld 8.4.9) starting as process 1
+2026-05-18T03:40:29.004860Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2026-05-18T03:40:32.413998Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+2026-05-18T03:40:33.009349Z 0 [System] [MY-010229] [Server] Starting XA crash recovery...
+2026-05-18T03:40:33.179699Z 0 [System] [MY-010232] [Server] XA crash recovery finished.
+2026-05-18T03:40:33.339725Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.
+2026-05-18T03:40:33.339929Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.
+2026-05-18T03:40:33.356065Z 0 [Warning] [MY-011810] [Server] Insecure configuration for --pid-file: Location '/var/run/mysqld' in the path is accessible to all OS users. Consider choosing a different directory.
+2026-05-18T03:40:33.745608Z 0 [System] [MY-011323] [Server] X Plugin ready for connections. Bind-address: '::' port: 33060, socket: /var/run/mysqld/mysqlx.sock
+2026-05-18T03:40:33.747947Z 0 [System] [MY-010931] [Server] /usr/sbin/mysqld: ready for connections. Version: '8.4.9'  socket: '/var/run/mysqld/mysqld.sock'  port: 3306  MySQL Community Server - GPL.
+
+Logs recientes del contenedor: ssh_server
+--------------------------------------------------
+GID/UID
+───────────────────────────────────────
+
+User UID:    1000
+User GID:    1000
+───────────────────────────────────────
+Linuxserver.io version: 10.2_p1-r0-ls225
+Build-date: 2026-05-10T19:44:37+00:00
+───────────────────────────────────────
+    
+User name is set to admin
+sudo is disabled.
+SSH host public key(s):
+ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBKBN+4cP36sAKW9rjaOYbt7G0eHjeDSybw0GCD+m3DPeeXGJeTzv7rhLjLUS0642knZzBqEo2nlZOnMWiOpSZNs= root@3cdf0ee161fd
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINR/6uclOoLzhnTltx50OvO4GgMEARlFb1A2GeifuLlH root@3cdf0ee161fd
+ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDBGCvRigABGfY+fAefvIfIIzTtH8uC+cLfCSPOQoQUGi/G6CsJeP3pVouS3hV+w6lWwJtB9tbOqwZi91uWgPWw9FXQjwrrb8N8txS+aSHggXWJHiiqcyme6d1lmbyTkjhd84fiqfFcqsNhLAd9IT7LQ2h78mKtGdYKJAuHvZCRQ4RlKEexZIblDFsjzZdYpJ6B1wBvMbtfatW180+CzMbUdkXV34Ug5XyCC2Cc1zZPspfQpJsA6lhZgZV3KLjUhDQp/VEbpHnsDHyUhoaQWOU1Bm+JLAcml16V4MMTWV36VHkWbZNqsYef226Xsc5KyW+wryZdWiOGV0+CFPCKFN3nCP8pzqKX0zTwWbcwmTpmZs+HvSpumVwyWyvTKxjJoepXyxye24lmBKsgjHA9J+n2zys1KkVoxKaCLJWPXgWojzH9VZjQNdg92M+Aq+hhDNpT6fDTHzg+abwl2xZMd9eez95HnGbHMox/zZ97ypvSgQY2xNws8g6BfrIVPAMR1Ps= root@3cdf0ee161fd
+sshd is listening on port 2222
+User/password ssh access is enabled.
+[custom-init] No custom files found, skipping...
+[ls.io-init] done.
+
+Logs recientes del contenedor: ntp_server
+--------------------------------------------------
+2026-05-18T02:39:11Z Disabled control of system clock
+2026-05-18T02:39:11Z Frequency 0.024 +/- 0.416 ppm read from /var/lib/chrony/chrony.drift
+2026-05-18T02:41:07Z chronyd version 4.6.1 starting (+CMDMON +NTP +REFCLOCK +RTC +PRIVDROP +SCFILTER +SIGND +ASYNCDNS +NTS +SECHASH +IPV6 -DEBUG)
+2026-05-18T02:41:07Z Disabled control of system clock
+2026-05-18T02:41:07Z Frequency 0.024 +/- 0.416 ppm read from /var/lib/chrony/chrony.drift
+2026-05-18T02:43:31Z Can't synchronise: no selectable sources
+2026-05-18T02:43:31Z Source 162.159.200.123 replaced with 162.159.200.1 (time.cloudflare.com)
+2026-05-18T03:00:26Z Forward time jump detected!
+2026-05-18T03:09:46Z chronyd version 4.6.1 starting (+CMDMON +NTP +REFCLOCK +RTC +PRIVDROP +SCFILTER +SIGND +ASYNCDNS +NTS +SECHASH +IPV6 -DEBUG)
+2026-05-18T03:09:46Z Disabled control of system clock
+2026-05-18T03:09:46Z Frequency 0.024 +/- 0.416 ppm read from /var/lib/chrony/chrony.drift
+2026-05-18T03:12:09Z Can't synchronise: no selectable sources
+2026-05-18T03:12:10Z Source 162.159.200.1 replaced with 162.159.200.123 (time.cloudflare.com)
+2026-05-18T03:37:04Z Forward time jump detected!
+2026-05-18T03:40:23Z chronyd version 4.6.1 starting (+CMDMON +NTP +REFCLOCK +RTC +PRIVDROP +SCFILTER +SIGND +ASYNCDNS +NTS +SECHASH +IPV6 -DEBUG)
+2026-05-18T03:40:23Z Disabled control of system clock
+2026-05-18T03:40:23Z Frequency 0.024 +/- 0.416 ppm read from /var/lib/chrony/chrony.drift
+2026-05-18T03:42:48Z Can't synchronise: no selectable sources
+2026-05-18T03:42:48Z Source 162.159.200.1 replaced with 162.159.200.123 (time.cloudflare.com)
+2026-05-18T04:38:56Z Source 162.159.200.123 replaced with 162.159.200.1 (time.cloudflare.com)
+
+Logs recientes del contenedor: samba_server
+--------------------------------------------------
+Copyright Andrew Tridgell and the Samba Team 1992-2020
+daemon_ready: daemon 'smbd' finished starting up and ready to serve connections
+smbd version 4.12.2 started.
+Copyright Andrew Tridgell and the Samba Team 1992-2020
+daemon_ready: daemon 'smbd' finished starting up and ready to serve connections
+smbd version 4.12.2 started.
+Copyright Andrew Tridgell and the Samba Team 1992-2020
+daemon_ready: daemon 'smbd' finished starting up and ready to serve connections
+smbd version 4.12.2 started.
+Copyright Andrew Tridgell and the Samba Team 1992-2020
+daemon_ready: daemon 'smbd' finished starting up and ready to serve connections
+smbd version 4.12.2 started.
+Copyright Andrew Tridgell and the Samba Team 1992-2020
+daemon_ready: daemon 'smbd' finished starting up and ready to serve connections
+smbd version 4.12.2 started.
+Copyright Andrew Tridgell and the Samba Team 1992-2020
+daemon_ready: daemon 'smbd' finished starting up and ready to serve connections
+smbd version 4.12.2 started.
+Copyright Andrew Tridgell and the Samba Team 1992-2020
+daemon_ready: daemon 'smbd' finished starting up and ready to serve connections
+
+==================================================
+MONITOREO FINALIZADO
+Fecha: lun 18 may 2026 04:53:51 UTC
+Reporte generado en: /home/haceb/proyecto-ti/logs/monitor_report_2026-05-18_04-53-38.log
+==================================================

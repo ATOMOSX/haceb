@@ -1,0 +1,34 @@
+==================================================
+INICIO DEL DESPLIEGUE DE SERVICIOS
+Fecha: lun 18 may 2026 04:07:58 UTC
+Directorio del proyecto: /home/haceb/proyecto-ti
+==================================================
+
+[1/6] Verificando si Docker está instalado...
+Docker está instalado correctamente.
+
+[2/6] Verificando si Docker Compose está disponible...
+Docker Compose está disponible correctamente.
+
+[3/6] Verificando estado del servicio Docker...
+Docker ya se encuentra activo.
+
+[4/6] Validando archivo docker-compose.yml...
+Archivo docker-compose.yml encontrado correctamente.
+
+[5/6] Desplegando servicios con Docker Compose...
+Servicios desplegados correctamente.
+
+[6/6] Verificando contenedores activos...
+CONTAINER ID   IMAGE                        COMMAND                  CREATED      STATUS                    PORTS                                                                                           NAMES
+ef2d3ff76916   nginx:latest                 "/docker-entrypoint.…"   3 days ago   Up 27 minutes             0.0.0.0:80->80/tcp, [::]:80->80/tcp                                                             nginx_server
+78cfe87af43e   cturra/ntp                   "/bin/sh /opt/startu…"   3 days ago   Up 27 minutes (healthy)   0.0.0.0:123->123/udp, [::]:123->123/udp                                                         ntp_server
+3cdf0ee161fd   linuxserver/openssh-server   "/init"                  3 days ago   Up 27 minutes             0.0.0.0:2222->2222/tcp, [::]:2222->2222/tcp                                                     ssh_server
+1bdfb25d7601   mysql:8                      "docker-entrypoint.s…"   3 days ago   Up 27 minutes             0.0.0.0:3306->3306/tcp, [::]:3306->3306/tcp, 33060/tcp                                          mysql_server
+f185e031de7a   dperson/samba                "/sbin/tini -- /usr/…"   3 days ago   Up 27 minutes (healthy)   0.0.0.0:139->139/tcp, [::]:139->139/tcp, 137-138/udp, 0.0.0.0:445->445/tcp, [::]:445->445/tcp   samba_server
+
+==================================================
+DESPLIEGUE FINALIZADO
+Fecha: lun 18 may 2026 04:08:01 UTC
+Log generado en: /home/haceb/proyecto-ti/logs/deploy.log
+==================================================

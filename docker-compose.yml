@@ -1,0 +1,58 @@
+version: '3.9'
+
+services:
+
+  web:
+    image: nginx:latest
+    container_name: nginx_server
+    ports:
+      - "80:80"
+    volumes:
+      - ./web:/usr/share/nginx/html
+      - /docker-data/nginx:/var/log/nginx
+    restart: always
+
+  db:
+    image: mysql:8
+    container_name: mysql_server
+    environment:
+      MYSQL_ROOT_PASSWORD: 2026
+      MYSQL_DATABASE: proyecto
+    ports:
+      - "3306:3306"
+    volumes:
+      - /docker-data/mysql:/var/lib/mysql
+    restart: always
+
+  ssh:
+    image: linuxserver/openssh-server
+    container_name: ssh_server
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - USER_NAME=admin
+      - USER_PASSWORD=2026
+      - PASSWORD_ACCESS=true
+      - TZ=America/Bogota
+    ports:
+      - "2222:2222"
+    restart: always
+
+  ntp:
+    image: cturra/ntp
+    container_name: ntp_server
+    ports:
+      - "123:123/udp"
+    restart: always
+
+  samba:
+    image: dperson/samba
+    container_name: samba_server
+    ports:
+      - "139:139"
+      - "445:445"
+    command: >
+      -s "shared;/mount;yes;no;yes"
+    volumes:
+      - /docker-data/samba:/mount
+    restart: always
